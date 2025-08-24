@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Social Wingman",
+  "version": "2.0.0",
+  "description": "Get witty reply suggestions for WhatsApp Web and LinkedIn conversations using AI",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://www.linkedin.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://www.linkedin.com/*"
+      ],
+      "js": ["src/content/content.js"],
+      "type": "module",
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Social Wingman"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/shared/*.js"
+      ],
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://www.linkedin.com/*"
+      ]
+    }
+  ]
+}

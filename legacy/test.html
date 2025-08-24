@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Wingman - Test Extension</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #6366f1;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .step {
+            background: #f9fafb;
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #374151;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+        .error {
+            background: #fecaca;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+        code {
+            background: #e5e7eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+        .test-button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .test-button:hover {
+            background: #5855eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Social Wingman Extension Test</h1>
+        
+        <div class="step">
+            <h3>📋 Pre-Installation Checklist</h3>
+            <div class="check-item">
+                <input type="checkbox" id="check1">
+                <label for="check1">All files are present in the extension folder</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check2">
+                <label for="check2">Icons are created (use create_icons.html if needed)</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check3">
+                <label for="check3">Chrome Developer Mode is enabled</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check4">
+                <label for="check4">Extension is loaded as unpacked in Chrome</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🔑 API Setup Test</h3>
+            <p>Click the Social Wingman extension icon and verify:</p>
+            <div class="check-item">
+                <input type="checkbox" id="check5">
+                <label for="check5">Extension popup opens without errors</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check6">
+                <label for="check6">API key input field is visible</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check7">
+                <label for="check7">API key can be saved successfully</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>💬 Platform Detection Test</h3>
+            <p>Test on supported platforms:</p>
+            <button class="test-button" onclick="window.open('https://web.whatsapp.com', '_blank')">
+                Open WhatsApp Web
+            </button>
+            <button class="test-button" onclick="window.open('https://linkedin.com', '_blank')">
+                Open LinkedIn
+            </button>
+            <div class="check-item">
+                <input type="checkbox" id="check8">
+                <label for="check8">Platform is detected correctly in popup</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check9">
+                <label for="check9">Last message is displayed in preview</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🤖 AI Suggestion Test</h3>
+            <div class="check-item">
+                <input type="checkbox" id="check10">
+                <label for="check10">All 4 response styles (Friendly, Professional, Witty, Flirty) are selectable</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check11">
+                <label for="check11">"Generate Suggestions" button works without errors</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check12">
+                <label for="check12">3 suggestions are generated and displayed</label>
+            </div>
+            <div class="check-item">
+                <input type="checkbox" id="check13">
+                <label for="check13">Copy buttons work and show "Copied!" feedback</label>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🚨 Common Issues & Solutions</h3>
+            <details>
+                <summary><strong>"No recent messages found"</strong></summary>
+                <p>• Make sure you have an active conversation open<br>
+                • Try refreshing the page and waiting a few seconds<br>
+                • Scroll in the conversation to load recent messages</p>
+            </details>
+            <details>
+                <summary><strong>"API request failed"</strong></summary>
+                <p>• Verify your OpenAI API key is correct<br>
+                • Check your API key has sufficient credits<br>
+                • Ensure your OpenAI account has API access enabled</p>
+            </details>
+            <details>
+                <summary><strong>Extension icon not showing</strong></summary>
+                <p>• Check all files are present in the extension folder<br>
+                • Reload the extension in chrome://extensions/<br>
+                • Try creating proper icons using create_icons.html</p>
+            </details>
+        </div>
+
+        <div id="testStatus" class="status warning">
+            Complete all checklist items above to verify the extension is working correctly!
+        </div>
+
+        <div class="step">
+            <h3>📝 Testing Summary</h3>
+            <p>If all items are checked, your Social Wingman extension is ready to use! 🎉</p>
+            <p><strong>Next steps:</strong></p>
+            <ul>
+                <li>Go to WhatsApp Web or LinkedIn</li>
+                <li>Open any conversation</li>
+                <li>Click the Social Wingman extension icon</li>
+                <li>Choose your response style</li>
+                <li>Generate and copy suggestions!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Auto-check completion status
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const statusDiv = document.getElementById('testStatus');
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateStatus);
+        });
+        
+        function updateStatus() {
+            const total = checkboxes.length;
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checked / total) * 100);
+            
+            if (percentage === 100) {
+                statusDiv.className = 'status success';
+                statusDiv.textContent = '✅ All tests passed! Your Social Wingman extension is ready to use!';
+            } else if (percentage >= 70) {
+                statusDiv.className = 'status warning';
+                statusDiv.textContent = `⚠️ ${percentage}% complete. Almost there! Complete remaining items.`;
+            } else {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ ${percentage}% complete. Please complete more checklist items.`;
+            }
+        }
+    </script>
+</body>
+</html>

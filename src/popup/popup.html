@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Wingman</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="#6366F1"/>
+        </svg>
+        <h1>Social Wingman</h1>
+      </div>
+      <div class="platform-indicator" id="platformIndicator">
+        <span id="platformName">Detecting...</span>
+      </div>
+    </header>
+
+    <!-- API Key Section -->
+    <div class="api-section" id="apiSection">
+      <div class="api-input-container">
+        <input 
+          type="password" 
+          id="apiKeyInput" 
+          placeholder="Enter your OpenAI API key"
+          class="api-input"
+        >
+        <button id="saveApiKey" class="save-btn">Save</button>
+      </div>
+      <p class="api-help">
+        <a href="https://platform.openai.com/api-keys" target="_blank">Get your API key here</a>
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent" style="display: none;">
+      <!-- Context Display -->
+      <section class="context-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3>Last Message</h3>
+          <button id="refreshContext" class="refresh-btn" title="Refresh conversation context">
+            🔄
+          </button>
+        </div>
+        <div class="message-preview" id="messagePreview">
+          <p id="lastMessageText">No recent messages found</p>
+        </div>
+      </section>
+
+      <!-- Suggestion Type Selector -->
+      <section class="style-selector">
+        <h3>Response Style</h3>
+        <div class="style-buttons">
+          <button class="style-btn active" data-style="friendly">😊 Friendly</button>
+          <button class="style-btn" data-style="professional">💼 Professional</button>
+          <button class="style-btn" data-style="witty">😄 Witty</button>
+          <button class="style-btn" data-style="flirty">😉 Flirty</button>
+        </div>
+      </section>
+
+      <!-- Generate Button -->
+      <button id="generateBtn" class="generate-btn">
+        <svg class="generate-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        Generate Suggestions
+      </button>
+
+      <!-- Loading State -->
+      <div class="loading" id="loadingState" style="display: none;">
+        <div class="spinner"></div>
+        <p>Generating witty responses...</p>
+      </div>
+
+      <!-- Suggestions -->
+      <section class="suggestions-section" id="suggestionsSection" style="display: none;">
+        <h3>Suggested Responses</h3>
+        <div class="suggestions-container" id="suggestionsContainer">
+          <!-- Suggestions will be dynamically inserted here -->
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState" style="display: none;">
+        <div class="error-icon">⚠️</div>
+        <h3>Oops! Something went wrong</h3>
+        <p id="errorMessage">Unable to generate suggestions. Please try again.</p>
+        <button id="retryBtn" class="retry-btn">Try Again</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with ❤️ for better conversations</p>
+    </footer>
+  </div>
+
+  <!-- Success Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-content">
+      <span class="toast-icon">✓</span>
+      <span class="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator for Social Wingman</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5; 
+        }
+        .icon-container { 
+            display: flex; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+            margin: 20px 0; 
+        }
+        .icon-box { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+            text-align: center; 
+        }
+        canvas { 
+            border: 1px solid #ddd; 
+            margin: 10px 0; 
+        }
+        button { 
+            background: #6366f1; 
+            color: white; 
+            border: none; 
+            padding: 8px 16px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        button:hover { 
+            background: #5855eb; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Social Wingman Icon Generator</h1>
+    <p>Click the buttons below to download the required icon sizes for the Chrome extension:</p>
+    
+    <div class="icon-container">
+        <div class="icon-box">
+            <h3>16x16</h3>
+            <canvas id="icon16" width="16" height="16"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon16', 'icon16.png')">Download</button>
+        </div>
+        
+        <div class="icon-box">
+            <h3>32x32</h3>
+            <canvas id="icon32" width="32" height="32"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon32', 'icon32.png')">Download</button>
+        </div>
+        
+        <div class="icon-box">
+            <h3>48x48</h3>
+            <canvas id="icon48" width="48" height="48"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon48', 'icon48.png')">Download</button>
+        </div>
+        
+        <div class="icon-box">
+            <h3>128x128</h3>
+            <canvas id="icon128" width="128" height="128"></canvas>
+            <br>
+            <button onclick="downloadIcon('icon128', 'icon128.png')">Download</button>
+        </div>
+    </div>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#8b5cf6');
+            
+            // Draw background
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw sparkle/star icon
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = Math.max(1, size / 32);
+            
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const starSize = size * 0.3;
+            
+            // Draw a simple star/sparkle
+            ctx.beginPath();
+            
+            // Main star points
+            const spikes = 4;
+            const outerRadius = starSize;
+            const innerRadius = starSize * 0.4;
+            
+            for (let i = 0; i < spikes * 2; i++) {
+                const radius = i % 2 === 0 ? outerRadius : innerRadius;
+                const angle = (i * Math.PI) / spikes;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            
+            ctx.closePath();
+            ctx.fill();
+            
+            // Add smaller sparkles
+            if (size >= 32) {
+                const smallSparkles = [
+                    { x: centerX - starSize * 0.8, y: centerY - starSize * 0.8, size: starSize * 0.2 },
+                    { x: centerX + starSize * 0.8, y: centerY - starSize * 0.6, size: starSize * 0.15 },
+                    { x: centerX + starSize * 0.6, y: centerY + starSize * 0.8, size: starSize * 0.18 }
+                ];
+                
+                smallSparkles.forEach(sparkle => {
+                    ctx.beginPath();
+                    ctx.arc(sparkle.x, sparkle.y, sparkle.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+        }
+        
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Generate all icons when page loads
+        window.onload = function() {
+            createIcon('icon16', 16);
+            createIcon('icon32', 32);
+            createIcon('icon48', 48);
+            createIcon('icon128', 128);
+            
+            // Auto-download all icons after creation
+            setTimeout(() => {
+                downloadIcon('icon16', 'icon16.png');
+                setTimeout(() => downloadIcon('icon32', 'icon32.png'), 200);
+                setTimeout(() => downloadIcon('icon48', 'icon48.png'), 400);
+                setTimeout(() => downloadIcon('icon128', 'icon128.png'), 600);
+                
+                setTimeout(() => {
+                    alert('All icons downloaded! Please move them to the icons/ folder and reload the extension.');
+                }, 1000);
+            }, 500);
+        };
+    </script>
+</body>
+</html>

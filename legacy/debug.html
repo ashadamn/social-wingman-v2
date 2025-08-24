@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Wingman Debug Tool</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: #f5f5f5; 
+        }
+        .container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            max-width: 800px; 
+        }
+        .step { 
+            margin: 20px 0; 
+            padding: 15px; 
+            border-left: 4px solid #6366f1; 
+            background: #f8fafc; 
+        }
+        button { 
+            background: #6366f1; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin: 5px; 
+        }
+        button:hover { 
+            background: #5855eb; 
+        }
+        .output { 
+            background: #1f2937; 
+            color: #f9fafb; 
+            padding: 15px; 
+            border-radius: 5px; 
+            font-family: monospace; 
+            white-space: pre-wrap; 
+            max-height: 300px; 
+            overflow-y: auto; 
+            margin: 10px 0; 
+        }
+        .success { 
+            color: #10b981; 
+        }
+        .error { 
+            color: #ef4444; 
+        }
+        .warning { 
+            color: #f59e0b; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Social Wingman Debug Tool</h1>
+        
+        <div class="step">
+            <h3>Current Page Analysis</h3>
+            <button onclick="analyzePage()">Analyze Current Page</button>
+            <div id="pageAnalysis" class="output"></div>
+        </div>
+        
+        <div class="step">
+            <h3>WhatsApp Web Tests</h3>
+            <button onclick="testWhatsApp()">Test WhatsApp Detection</button>
+            <div id="whatsappTest" class="output"></div>
+        </div>
+        
+        <div class="step">
+            <h3>LinkedIn Tests</h3>
+            <button onclick="testLinkedIn()">Test LinkedIn Detection</button>
+            <div id="linkedinTest" class="output"></div>
+        </div>
+        
+        <div class="step">
+            <h3>Console Logs</h3>
+            <p>Check your browser console (F12) for Social Wingman logs starting with 🔍, ✅, or ❌</p>
+            <button onclick="openConsole()">How to Open Console</button>
+        </div>
+    </div>
+
+    <script>
+        function analyzePage() {
+            const output = document.getElementById('pageAnalysis');
+            const url = window.location.href;
+            const hostname = window.location.hostname;
+            const pathname = window.location.pathname;
+            
+            let analysis = `URL: ${url}\n`;
+            analysis += `Hostname: ${hostname}\n`;
+            analysis += `Pathname: ${pathname}\n\n`;
+            
+            // Platform detection
+            if (hostname.includes('web.whatsapp.com')) {
+                analysis += `✅ WhatsApp Web detected\n`;
+            } else if (hostname.includes('linkedin.com')) {
+                analysis += `✅ LinkedIn domain detected\n`;
+                
+                // Check for messaging elements
+                const messagingElements = [
+                    '[data-view-name="messages"]',
+                    '.msg-overlay-bubble-header',
+                    '.msg-s-message-list',
+                    '.msg-s-message-list__container'
+                ];
+                
+                let foundElements = 0;
+                messagingElements.forEach(selector => {
+                    const element = document.querySelector(selector);
+                    if (element) {
+                        analysis += `  ✅ Found: ${selector}\n`;
+                        foundElements++;
+                    } else {
+                        analysis += `  ❌ Not found: ${selector}\n`;
+                    }
+                });
+                
+                if (foundElements > 0) {
+                    analysis += `✅ LinkedIn messaging context detected\n`;
+                } else {
+                    analysis += `❌ LinkedIn messaging context NOT detected\n`;
+                    analysis += `ℹ️  Make sure you're in a conversation, not just the messages list\n`;
+                }
+            } else {
+                analysis += `❌ Unsupported platform\n`;
+            }
+            
+            output.textContent = analysis;
+        }
+        
+        function testWhatsApp() {
+            const output = document.getElementById('whatsappTest');
+            let result = '';
+            
+            // Test WhatsApp selectors
+            const container = document.querySelector('[data-testid="conversation-panel-messages"]');
+            result += `Message container: ${container ? '✅ Found' : '❌ Not found'}\n`;
+            
+            if (container) {
+                const messages = container.querySelectorAll('[data-testid="msg-container"]');
+                result += `Message elements: ${messages.length} found\n`;
+                
+                if (messages.length > 0) {
+                    result += `\nSample messages:\n`;
+                    Array.from(messages).slice(-3).forEach((msg, i) => {
+                        const text = msg.querySelector('[data-testid="msg-text"]');
+                        if (text) {
+                            result += `  ${i + 1}: "${text.textContent.trim().substring(0, 50)}..."\n`;
+                        }
+                    });
+                }
+            }
+            
+            output.textContent = result;
+        }
+        
+        function testLinkedIn() {
+            const output = document.getElementById('linkedinTest');
+            let result = '';
+            
+            // Test LinkedIn selectors
+            const containers = [
+                '.msg-s-message-list__container',
+                '.msg-s-event-listitem__container',
+                '.msg-conversation-listitem',
+                '.messages-conversation'
+            ];
+            
+            let foundContainer = null;
+            containers.forEach(selector => {
+                const container = document.querySelector(selector);
+                result += `${selector}: ${container ? '✅ Found' : '❌ Not found'}\n`;
+                if (container && !foundContainer) foundContainer = container;
+            });
+            
+            if (foundContainer) {
+                result += `\nUsing container: ${foundContainer.className}\n`;
+                
+                const messageSelectors = [
+                    '.msg-s-event-listitem',
+                    '.msg-s-message-group',
+                    '.msg-conversation-listitem__message'
+                ];
+                
+                let foundMessages = [];
+                messageSelectors.forEach(selector => {
+                    const messages = foundContainer.querySelectorAll(selector);
+                    result += `${selector}: ${messages.length} elements\n`;
+                    if (messages.length > 0 && foundMessages.length === 0) {
+                        foundMessages = Array.from(messages);
+                    }
+                });
+                
+                if (foundMessages.length > 0) {
+                    result += `\nSample messages:\n`;
+                    foundMessages.slice(-3).forEach((msg, i) => {
+                        const textSelectors = [
+                            '.msg-s-event-listitem__body',
+                            '.msg-s-message-group__messages',
+                            'p'
+                        ];
+                        
+                        let text = null;
+                        textSelectors.forEach(selector => {
+                            if (!text) {
+                                const el = msg.querySelector(selector);
+                                if (el && el.textContent.trim()) {
+                                    text = el.textContent.trim();
+                                }
+                            }
+                        });
+                        
+                        if (text) {
+                            result += `  ${i + 1}: "${text.substring(0, 50)}..."\n`;
+                        }
+                    });
+                }
+            }
+            
+            output.textContent = result;
+        }
+        
+        function openConsole() {
+            alert('To open browser console:\n\n1. Press F12 (or Cmd+Option+I on Mac)\n2. Click the "Console" tab\n3. Look for messages starting with:\n   🔍 (detection)\n   ✅ (success)\n   ❌ (error)\n   📝 (messages found)\n\nRefresh the page after opening console to see initialization logs.');
+        }
+        
+        // Auto-analyze on load
+        window.onload = function() {
+            analyzePage();
+        };
+    </script>
+</body>
+</html>
